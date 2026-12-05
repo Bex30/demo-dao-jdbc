@@ -13,8 +13,7 @@ public class Seller implements Serializable {
     private String name;
     private String email;
     private Date birthDate;
-    private Double dateSalaary;
-
+    private Double BaseSalary;
     private Department department;
 
     public Seller(){
@@ -26,7 +25,7 @@ public class Seller implements Serializable {
         this.name = name;
         this.email = email;
         this.birthDate = birthDate;
-        this.dateSalaary = dateSalaary;
+        this.BaseSalary = dateSalaary;
         this.department = department;
     }
 
@@ -62,12 +61,12 @@ public class Seller implements Serializable {
         this.birthDate = birthDate;
     }
 
-    public Double getDateSalaary() {
-        return dateSalaary;
+    public Double getBaseSalary() {
+        return BaseSalary;
     }
 
-    public void setDateSalaary(Double dateSalaary) {
-        this.dateSalaary = dateSalaary;
+    public void setBaseSalary(Double dateSalaary) {
+        this.BaseSalary = dateSalaary;
     }
 
     public Department getDepartment() {
@@ -97,7 +96,7 @@ public class Seller implements Serializable {
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", birthDate=" + birthDate +
-                ", dateSalaary=" + dateSalaary +
+                ", dateSalaary=" + BaseSalary +
                 ", department=" + department +
                 '}';
     }

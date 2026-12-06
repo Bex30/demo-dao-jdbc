@@ -8,10 +8,11 @@ import model.entities.Seller;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Scanner;
 
 public class Program {
     static void main(String[] args) {
-
+        Scanner sc = new Scanner(System.in);
         SellerDao sellerDao = DaoFactory.createSellerDao();
 
         System.out.println("=== TEST 1: seller findbyId =====");
@@ -38,11 +39,18 @@ public class Program {
         sellerDao.insert(newSeller);
         System.out.println("Inserted! New id = " + newSeller.getId());
 
-        System.out.println("\n=== TEST 4: seller Update =====");
+        System.out.println("\n=== TEST 5: seller update =====");
         seller = sellerDao.findById(1);
         seller.setName("Matha Waine");
         sellerDao.update(seller);
         System.out.println("Updated!");
+
+        System.out.println("\n=== TEST 6: seller delete =====");
+        System.out.println("Enter id for delete test: ");
+        int id = sc.nextInt();
+        seller = sellerDao.findById(id);
+        sellerDao.deleteById(seller);
+        System.out.println("Delete completed!");
     }
 
 

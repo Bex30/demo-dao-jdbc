@@ -32,10 +32,18 @@ public class Program {
             System.out.println(obj);
         }
 
-        System.out.println("\n=== TEST 3: seller Insert =====");
+        System.out.println("\n=== TEST 4: seller Insert =====");
         Seller newSeller = new Seller(null, "Greg",
                 "greg@gmail.com", new Date(), 4000.00, department);
         sellerDao.insert(newSeller);
         System.out.println("Inserted! New id = " + newSeller.getId());
+
+        System.out.println("\n=== TEST 4: seller Update =====");
+        seller = sellerDao.findById(1);
+        seller.setName("Matha Waine");
+        sellerDao.update(seller);
+        System.out.println("Updated!");
     }
+
+
 }
